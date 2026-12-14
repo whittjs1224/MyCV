@@ -1,0 +1,308 @@
+/* style.css - styles for Joshua Whitt's CV page. */
+
+/* -------------- Colours and fonts -------------- */
+:root {
+    --ink: #13213a;        /* deep navy: navigation, header, footer */
+    --gold: #c9a227;       /* accent */
+    --paper: #fbfaf7;      /* page background */
+    --muted: #5b6474;      /* secondary text */
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--paper);
+    color: #1d2330;
+    line-height: 1.65;
+}
+
+h1, h2, h3, .brand {
+    font-family: "Source Serif 4", Georgia, serif;
+    color: var(--ink);
+}
+
+/* Headings on the dark header and footer */
+.hero h1,
+footer h2 {
+    color: #fff;
+}
+
+.navbar .brand {
+    color: #fff;
+}
+
+h3 {
+    font-weight: 600;
+}
+
+/* Job titles, project names and schools */
+.section h3 {
+    color: var(--ink);
+}
+
+.skill-heading {
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Jump links stop below the sticky navigation bar */
+section, footer {
+    scroll-margin-top: 4.5rem;
+}
+
+.bg-ink {
+    background-color: var(--ink);
+}
+
+
+/* -------------- Navigation -------------- */
+.brand {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.navbar .nav-link {
+    font-size: 0.95rem;
+}
+
+.navbar .nav-link:hover {
+    color: var(--gold);
+}
+
+
+/* -------------- Header -------------- */
+.hero {
+    border-bottom: 4px solid var(--gold);
+}
+
+.monogram,
+.portrait {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+}
+
+.monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.portrait {
+    object-fit: cover;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.display-name {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+}
+
+.hero-lead {
+    max-width: 40rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.btn-gold {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.btn-gold:hover {
+    background-color: #b08c1e;
+    border-color: #b08c1e;
+    color: var(--ink);
+}
+
+
+/* -------------- Sections -------------- */
+.section {
+    padding: 4rem 0;
+}
+
+.section-alt {
+    background-color: #f1efe8;
+}
+
+.section-title {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-bottom: 1.75rem;
+}
+
+/* Short gold rule under each section title */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 0.5rem;
+    background-color: var(--gold);
+}
+
+.org {
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+
+/* -------------- Experience timeline -------------- */
+.timeline {
+    border-left: 2px solid #d8d3c4;
+    margin-left: 0.5rem;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 2rem 2rem;
+}
+
+/* The dot on the line beside each job */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -0.5rem;
+    top: 0.35rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+    background-color: var(--gold);
+    border: 3px solid #f1efe8;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-item ul {
+    padding-left: 1.1rem;
+}
+
+.timeline-item li {
+    margin-bottom: 0.4rem;
+}
+
+
+/* -------------- Project cards -------------- */
+.project-card {
+    border: 1px solid #e3dfd3;
+    border-top: 4px solid var(--ink);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.6rem 1.4rem rgba(19, 33, 58, 0.12);
+}
+
+.project-card a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.project-card a:hover {
+    color: #9a7a14;
+}
+
+.tech {
+    font-size: 0.85rem;
+    color: #9a7a14;
+    font-weight: 500;
+}
+
+
+/* -------------- Skills -------------- */
+.skill-heading {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+}
+
+/* Skills shown as tags that wrap onto new lines */
+.skill-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-list li {
+    background-color: #fff;
+    border: 1px solid #ddd6c3;
+    border-radius: 2rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.9rem;
+}
+
+
+/* -------------- Education and recognition -------------- */
+.edu-item {
+    margin-bottom: 1.5rem;
+}
+
+.award {
+    border-left: 4px solid var(--gold);
+    background-color: #fff;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.05);
+}
+
+.award-name {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.award-date {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+
+/* -------------- Contact (footer) -------------- */
+.contact-label {
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-bottom: 0.2rem;
+}
+
+.contact-list a {
+    color: #fff;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.contact-list a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
